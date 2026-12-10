@@ -63,6 +63,14 @@ O sistema foi testado para a contenção de encostas e revitalização urbana, g
 
 ---
 
+## 🧪 Documentação e Log de Testes
+
+Para acompanhar o histórico de execuções, validações de prompts, comportamento dos agentes e métricas de resposta do sistema em diferentes cenários, acesse o registro completo de testes:
+
+👉 **[Clique aqui para acessar o Documento de Testes Realizados](./docs/testes_realizados.md)**  
+
+---
+
 ## 🛠️ Tech Stack
 * **Orquestração:** n8n (Self-hosted)
 * **Runtime / Backend:** Node.js
