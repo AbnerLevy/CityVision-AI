@@ -1,6 +1,6 @@
 ### Input
 
-👉 **[Clique aqui para ver o Input](./docs/teste_input_1.md)**
+👉 **[Clique aqui para ver o Input](./teste_input_1.md)**
 
 # PLANO DIRETOR DE REVITALIZAÇÃO URBANA: RUA IMPERIAL
 ## 1. Conceito Mestre e Diagnóstico Territorial
