@@ -1,3 +1,7 @@
+### Input
+
+👉 **[Clique aqui para ver o Input](./teste_input_3.md)**
+
 # PLANO DIRETOR DE REVITALIZAÇÃO URBANA: Santo Antônio, Recife
 ## 1. Conceito Mestre e Diagnóstico Territorial
 O projeto CityVision AI para o Bairro de Santo Antônio, Recife, visa transformar um centro urbano em declínio em um polo vibrante e habitável, restaurando a função social do espaço público e promovendo a inclusão comunitária. O diagnóstico territorial aponta para um cenário caracterizado por uma alta concentração de imóveis não ocupados (41,15% dos domicílios), um esvaziamento populacional significativo e uma infraestrutura consolidada, mas com potencial subutilizado. A revitalização se concentrará em criar um ambiente multifuncional que atraia moradores, comerciantes e visitantes, promovendo a economia local e melhorando a qualidade de vida da comunidade. O conceito central é a criação de um tecido urbano resiliente, adaptável e centrado nas necessidades dos seus habitantes.
