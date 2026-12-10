@@ -54,12 +54,17 @@ Cada agente possui um prompt especializado ("System Message") com restrições r
 ### 1. Recife - Rua Imperial
 O sistema foi testado para requalificação de vazios urbanos e problemas de drenagem, gerando automaticamente um plano diretor orçado em R$ 42.500.000,00, integrando engenharia de macrodrenagem, ciclovias, áreas verdes (NBS) e conselhos comunitários participativos.
 
-👉 **[Clique aqui para ler o Relatório Executivo Completo](./docs/teste_output.md)**
+👉 **[Clique aqui para ler o Relatório Executivo Completo](./docs/teste_output_1.md)**
 
 ### 2. Olinda - Sítio Histórico e Encostas
 O sistema foi testado para a contenção de encostas e revitalização urbana, gerando automaticamente um plano diretor orçado em R$ 150.000.000,00, integrando engenharia geotécnica, drenagem de ladeiras e preservação patrimonial.
 
-👉 **[Clique aqui para ler o Relatório Executivo Completo](./docs/teste_output2.md)**
+👉 **[Clique aqui para ler o Relatório Executivo Completo](./docs/teste_output_2.md)**
+
+### 3. Recife - Bairro de Santo Antônio (v2.0)
+O sistema foi testado na versão **v2.0** para a revitalização de um centro urbano com alta vacância imobiliária (41,15%), gerando um plano diretor com **rigor orçamentário e controle de alucinações**. Em vez de projetar obras bilionárias sem base empírica, o modelo vetou um teto inicial excessivo (R$ 1 bilhão) e priorizou ações de impacto imediato e baixo custo — como estudo geotécnico simplificado (R$ 500 mil) e análise preliminar de fluxo (R$ 100 mil) — integrando Soluções Baseadas na Natureza (biovaletas e jardins de chuva), mobilidade ativa e habitação de interesse social.
+
+👉 **[Clique aqui para ler o Relatório Executivo Completo](./docs/teste_output_3.md)**
 
 ---
 
