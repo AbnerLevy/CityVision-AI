@@ -1,3 +1,7 @@
+### Input
+
+👉 **[Clique aqui para ver o Input](./docs/teste_input_1.md)**
+
 # PLANO DIRETOR DE REVITALIZAÇÃO URBANA: RUA IMPERIAL
 ## 1. Conceito Mestre e Diagnóstico Territorial
 A Rua Imperial, no coração de Recife, apresenta um rico legado histórico e cultural, mas enfrenta desafios significativos relacionados à infraestrutura urbana, mobilidade e qualidade de vida. O diagnóstico revela uma concentração de edifícios com potencial de revitalização, áreas públicas negligenciadas e uma dinâmica comercial fragmentada. Nossa visão é transformar a Rua Imperial em um corredor urbano dinâmico, seguro e acessível, que valorize seu patrimônio, promova o comércio local e fortaleça os laços comunitários. Buscamos criar um espaço onde a história se encontre com a inovação, a sustentabilidade com a inclusão social, construindo uma rua vibrante para as gerações presentes e futuras.
