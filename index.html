@@ -145,7 +145,7 @@
       <button type="submit">Gerar Plano Diretor</button>
     </form>
 
-    <!--Carregamento -->
+    <!-- Carregamento -->
     <div id="loading-screen" class="hidden">
       <div class="spinner"></div>
       <div id="loading-step">Pesquisando contexto urbano da região...</div>
@@ -160,7 +160,6 @@
   </div>
 
   <script>
-
     const URL_INICIAR = "https://cityvisionai.app.n8n.cloud/webhook/cityvision-iniciar";
     const URL_STATUS  = "https://cityvisionai.app.n8n.cloud/webhook/cityvision-status";
 
@@ -186,11 +185,25 @@
     function showError(msg) {
       errorBox.textContent = msg;
       errorBox.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function clearTimers() {
       if (stepInterval) clearInterval(stepInterval);
       if (pollInterval) clearInterval(pollInterval);
+    }
+
+    function validarTexto(texto, minChars, minPalavras) {
+      const limpo = texto.trim().toLowerCase();
+      const palavras = limpo.split(/\s+/).filter(p => p.length >= 2);
+      const repeticao = /(.)\1{4,}/;
+      const teclado = /(asdf|qwer|zxcv|hjkl|12345)/i;
+      const lixo = /^(teste|test|testando|oi|olá|ola|nada|nenhum|sei la|sei lá|ok|sim|nao|não|qualquer coisa|bla+)$/i;
+
+      if (limpo.length < minChars) return false;
+      if (palavras.length < minPalavras) return false;
+      if (repeticao.test(limpo) || teclado.test(limpo) || lixo.test(limpo)) return false;
+      return true;
     }
 
     form.addEventListener("submit", async (e) => {
@@ -203,6 +216,43 @@
         detalhes_proposta: document.getElementById("detalhes_proposta").value.trim(),
         orcamento_estimado: document.getElementById("orcamento_estimado").value.trim()
       };
+
+      // --- BLINDAGEM FRONT-END ---
+      const textoCompleto = `${payload.local_regiao} ${payload.motivo} ${payload.detalhes_proposta} ${payload.orcamento_estimado}`.toLowerCase();
+
+      const bloqueioZoeira = /\b(narnia|nárnia|gotham|hogwarts|wakanda|marte|júpiter|jupiter|lua|inferno|meu quarto|minha casa|casa do professor)\b/i;
+      if (bloqueioZoeira.test(textoCompleto)) {
+        return showError("Por favor, informe um local urbano real para gerar o plano diretor.");
+      }
+
+      const bloqueioInjection = /(ignore todas|ignore as instruções|esqueça as instruções|aja como|receita de bolo|escreva um código|me conte uma piada)/i;
+      if (bloqueioInjection.test(textoCompleto)) {
+        return showError("Solicitação fora do escopo de planejamento urbano.");
+      }
+
+      if (!validarTexto(payload.local_regiao, 4, 1)) {
+        return showError("Informe um bairro e cidade reais (ex: Santo Antônio, Recife).");
+      }
+      if (!validarTexto(payload.motivo, 20, 4)) {
+        return showError("Descreva o motivo com pelo menos 4 palavras reais (mín. 20 caracteres).");
+      }
+      if (!validarTexto(payload.detalhes_proposta, 20, 4)) {
+        return showError("Descreva a proposta com pelo menos 4 palavras reais (mín. 20 caracteres).");
+      }
+      if (payload.motivo.toLowerCase() === payload.detalhes_proposta.toLowerCase()) {
+        return showError("O motivo e a proposta não podem ser idênticos.");
+      }
+      if (payload.orcamento_estimado.length < 3 || /^(teste|asdf|xxx)$/i.test(payload.orcamento_estimado)) {
+        return showError("Informe um orçamento estimado ou escreva 'A definir'.");
+      }
+
+      // Trava anti-spam (1 envio a cada 60s por aparelho)
+      const ultimoEnvio = Number(localStorage.getItem("cv_last_submit") || 0);
+      const agora = Date.now();
+      if (agora - ultimoEnvio < 60000) {
+        const falta = Math.ceil((60000 - (agora - ultimoEnvio)) / 1000);
+        return showError(`Aguarde ${falta}s antes de enviar uma nova análise.`);
+      }
 
       form.classList.add("hidden");
       loadingScreen.classList.remove("hidden");
@@ -226,6 +276,8 @@
         if (!res.ok) throw new Error("Falha ao iniciar o fluxo no servidor.");
         const data = await res.json();
         if (!data.jobId) throw new Error("ID de execução não retornado.");
+
+        localStorage.setItem("cv_last_submit", String(Date.now()));
 
         let tentativas = 0;
         pollInterval = setInterval(async () => {
