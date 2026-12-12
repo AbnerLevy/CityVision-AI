@@ -76,6 +76,30 @@ Para acompanhar o histórico de execuções, validações de prompts, comportame
 
 ---
 
+## Como importar e rodar no seu n8n
+
+### 1. Importar os workflows (nesta ordem)
+1. No seu n8n (Cloud ou local), importe primeiro os **6 sub-workflows** da pasta `workflows/` (`AGENTE_URBANISTA`, `AGENTE_Engenheiro de Infraestrutura`, `AGENTE_Especialista em Mobilidade`, `AGENTE_Ambientalista`, `AGENTE_Sociólogo Urbano` e `AGENTE_Economista Urbano`).
+2. Por último, importe o workflow principal (`CITYVISION_ORQUESTRADOR`).
+
+### 2. Configurar suas credenciais e modelos de IA
+Os arquivos JSON não incluem chaves de API. Crie suas credenciais em **Credentials**:
+* **API de IA (OpenAI / OpenRouter / Local):**
+  * Nos nós `OpenAI Chat Model` (tanto do Orquestrador quanto dos 6 agentes), selecione sua credencial e o modelo desejado.
+  * *Dica (OpenRouter):* crie uma credencial do tipo **OpenAI**, cole sua chave do OpenRouter e defina a **Base URL** como `https://openrouter.ai/api/v1`. Modelos recomendados pelo custo-benefício: `google/gemini-2.5-flash-lite` ou `google/gemini-2.5-flash`.
+* **Tavily (Pesquisa Web):**
+  * Crie uma credencial **Tavily API** e conecte no nó `Search the web`.
+
+### 3. Reconectar os sub-workflows e publicar
+1. Abra cada um dos **6 sub-workflows** dos agentes, vincule sua credencial de IA e clique em **Publish** (ou ative-os).
+2. No workflow principal (`CITYVISION_ORQUESTRADOR`), abra os nós `Call 'AGENTE_...'` das 3 rodadas e re-selecione os sub-workflows correspondentes (os IDs mudam após a importação).
+3. Clique em **Publish** no workflow principal.
+
+### 4. Conectar o Front-end (Opcional)
+Para usar a interface web assíncrona (`index.html` na branch `gh-pages`), copie as duas **Production URLs** dos nós `Webhook` (`cityvision-iniciar` e `cityvision-status`) e substitua nas constantes `URL_INICIAR` e `URL_STATUS` do arquivo HTML.
+
+---
+
 ## 🛠️ Tech Stack
 * **Orquestração:** n8n (Self-hosted)
 * **Runtime / Backend:** Node.js
