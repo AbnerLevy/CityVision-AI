@@ -21,7 +21,7 @@ O sistema foi desenhado para simular uma mesa de reuniões multidisciplinar real
 
 **workflow:**  
 
-[Formulário de Entrada] ──► [Tavily Search API] ──► [Agente Pesquisador (Filtro Anti-Lixo / "DADOS_INUTEIS")] ──► [Rodada 1: Execução Paralela] ──► [Orquestrador (Crítica e Ajuste)] ──► [Rodada 2: Execução Paralela] ──► [Orquestrador (Validação de Custos)] ──► [Rodada 3: Consenso Final] ──► [Agente Apresentador (Relatório Executivo)]
+[Front-end Web (Validação)] ──► [Webhook Assíncrono + Data Table (jobId)] ──► [Agente Guardrail (Anti-Injection)] ──► [Tavily Search API] ──► [Agente Pesquisador ("DADOS_INUTEIS")] ──► [Rodada 1: 6 Especialistas] ──► [Orquestrador 1 (Ata Diretiva)] ──► [Rodada 2: 6 Especialistas] ──► [Orquestrador 2 (Validação)] ──► [Rodada 3: 6 Especialistas] ──► [Orquestrador 3 (Consenso Final)] ──► [Agente Apresentador (Relatório Executivo)] ──► [Data Table (done) ──► Front-end (Polling)]
 
 ---
 
