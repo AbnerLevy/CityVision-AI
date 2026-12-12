@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityVision AI — Planejamento Urbano</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      align-self: flex-start;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    header { margin-bottom: 22px; }
+    header h1 { font-size: 1.45rem; color: var(--accent); margin-bottom: 6px; }
+    header p { font-size: 0.92rem; color: var(--muted); line-height: 1.45; }
+
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 92px; resize: vertical; }
+
+    button {
+      width: 100%;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 6px;
+    }
+    button:hover { background: var(--accent-hover); }
+
+    .hidden { display: none; }
+
+    /* Tela de carregamento */
+    #loading-screen {
+      text-align: center;
+      padding: 36px 10px;
+    }
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #loading-step { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+    .loading-sub { font-size: 0.85rem; color: var(--muted); }
+
+    /* Resultado em Markdown */
+    #result-content {
+      line-height: 1.6;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    #result-content h1 { font-size: 1.3rem; color: var(--accent); margin: 0 0 14px; line-height: 1.3; }
+    #result-content h2 { font-size: 1.08rem; color: #e2e8f0; margin: 18px 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    #result-content p { margin-bottom: 12px; color: #cbd5e1; }
+    #result-content ul, #result-content ol { margin: 0 0 12px 20px; color: #cbd5e1; }
+    #result-content strong { color: #f8fafc; }
+
+    .error-box {
+      background: #450a0a;
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CityVision AI — Planejamento Urbano</h1>
+      <p>Descreva a área urbana que deseja revitalizar. Nossa equipe de agentes de IA elaborará propostas sustentáveis.</p>
+    </header>
+
+    <div id="error-box" class="error-box hidden"></div>
+
+    <!-- Formulário -->
+    <form id="briefing-form">
+      <div class="field">
+        <label for="local_regiao">Bairro e Cidade *</label>
+        <input id="local_regiao" type="text" placeholder="ex: Santo Antônio - Recife" required />
+      </div>
+
+      <div class="field">
+        <label for="motivo">Motivo *</label>
+        <textarea id="motivo" placeholder="Descreva o motivo: o que está acontecendo na região para que você deseje a revitalização" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="detalhes_proposta">Proposta *</label>
+        <textarea id="detalhes_proposta" placeholder="Descrição da ideia e condicionantes do local" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="orcamento_estimado">Orçamento *</label>
+        <input id="orcamento_estimado" type="text" placeholder="Orçamento estimado ou faixa de investimento" required />
+      </div>
+
+      <button type="submit">Gerar Plano Diretor</button>
+    </form>
+
+    <!--Carregamento -->
+    <div id="loading-screen" class="hidden">
+      <div class="spinner"></div>
+      <div id="loading-step">Pesquisando contexto urbano da região...</div>
+      <p class="loading-sub">Nossos 6 agentes especialistas estão debatendo o projeto em 3 rodadas. Isso leva cerca de 30 a 60 segundos.</p>
+    </div>
+
+    <!-- Resultado -->
+    <div id="result-screen" class="hidden">
+      <div id="result-content"></div>
+      <button type="button" id="btn-reset">Fazer Nova Análise</button>
+    </div>
+  </div>
+
+  <script>
+
+    const URL_INICIAR = "https://cityvisionai.app.n8n.cloud/webhook/cityvision-iniciar";
+    const URL_STATUS  = "https://cityvisionai.app.n8n.cloud/webhook/cityvision-status";
+
+    const form = document.getElementById("briefing-form");
+    const loadingScreen = document.getElementById("loading-screen");
+    const loadingStep = document.getElementById("loading-step");
+    const resultScreen = document.getElementById("result-screen");
+    const resultContent = document.getElementById("result-content");
+    const errorBox = document.getElementById("error-box");
+
+    const etapas = [
+      "Pesquisando dados urbanos da região...",
+      "Rodada 1: Urbanista, Engenheiro e Mobilidade analisando...",
+      "Rodada 1: Ambientalista, Sociólogo e Economista propondo...",
+      "Rodada 2: Orquestrador mediando conflitos e orçamento...",
+      "Rodada 3: Consolidando consenso técnico da equipe...",
+      "Apresentador redigindo o Plano Diretor final..."
+    ];
+
+    let stepInterval = null;
+    let pollInterval = null;
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+    }
+
+    function clearTimers() {
+      if (stepInterval) clearInterval(stepInterval);
+      if (pollInterval) clearInterval(pollInterval);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.classList.add("hidden");
+
+      const payload = {
+        local_regiao: document.getElementById("local_regiao").value.trim(),
+        motivo: document.getElementById("motivo").value.trim(),
+        detalhes_proposta: document.getElementById("detalhes_proposta").value.trim(),
+        orcamento_estimado: document.getElementById("orcamento_estimado").value.trim()
+      };
+
+      form.classList.add("hidden");
+      loadingScreen.classList.remove("hidden");
+
+      let stepIdx = 0;
+      loadingStep.textContent = etapas[0];
+      stepInterval = setInterval(() => {
+        if (stepIdx < etapas.length - 1) {
+          stepIdx++;
+          loadingStep.textContent = etapas[stepIdx];
+        }
+      }, 7000);
+
+      try {
+        const res = await fetch(URL_INICIAR, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error("Falha ao iniciar o fluxo no servidor.");
+        const data = await res.json();
+        if (!data.jobId) throw new Error("ID de execução não retornado.");
+
+        let tentativas = 0;
+        pollInterval = setInterval(async () => {
+          tentativas++;
+          if (tentativas > 80) { // 4 minutos de limite máximo
+            clearTimers();
+            loadingScreen.classList.add("hidden");
+            form.classList.remove("hidden");
+            showError("A análise demorou mais do que o esperado. Tente novamente.");
+            return;
+          }
+
+          try {
+            const stRes = await fetch(`${URL_STATUS}?id=${encodeURIComponent(data.jobId)}`);
+            const stData = await stRes.json();
+
+            if (stData.status === "done") {
+              clearTimers();
+              loadingScreen.classList.add("hidden");
+              resultContent.innerHTML = marked.parse(stData.output || "");
+              resultScreen.classList.remove("hidden");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          } catch (_) {
+            // Ignora oscilação momentânea de rede no celular e tenta de novo em 3s
+          }
+        }, 3000);
+
+      } catch (err) {
+        clearTimers();
+        loadingScreen.classList.add("hidden");
+        form.classList.remove("hidden");
+        showError("Não foi possível conectar ao CityVision AI. Verifique sua conexão e tente novamente.");
+      }
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      form.reset();
+      form.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
