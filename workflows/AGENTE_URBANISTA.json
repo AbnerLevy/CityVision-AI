@@ -1,4 +1,5 @@
 {
+  "name": "AGENTE_URBANISTA",
   "nodes": [
     {
       "parameters": {
@@ -22,20 +23,20 @@
         0,
         0
       ],
-      "id": "1b7b3646-dea3-4a77-b214-1e9eddbcb951",
+      "id": "96230afc-0389-4e1d-aa74-ac253e317e86",
       "name": "When Executed by Another Workflow"
     },
     {
       "parameters": {
         "model": {
           "__rl": true,
-          "value": "google/gemma-3-4b",
+          "value": "google/gemini-2.5-flash-lite",
           "mode": "list",
-          "cachedResultName": "google/gemma-3-4b"
+          "cachedResultName": "google/gemini-2.5-flash-lite"
         },
         "responsesApiEnabled": false,
         "options": {
-          "maxTokens": 350,
+          "maxTokens": 600,
           "temperature": 0.2
         }
       },
@@ -45,12 +46,12 @@
         224,
         192
       ],
-      "id": "b1551583-72c6-4312-92ad-dfe08a93da1c",
+      "id": "541ea6d8-f22f-43b5-95fb-d47a51219c12",
       "name": "OpenAI Chat Model",
       "credentials": {
         "openAiApi": {
-          "id": "OSWlrILZhrjcnfPD",
-          "name": "OpenAI account"
+          "id": "ghzv278t09C34l1e",
+          "name": "OpenRouter"
         }
       }
     },
@@ -61,7 +62,7 @@
         "messages": {
           "messageValues": [
             {
-              "message": "=Você é o URBANISTA Sênior da equipe CityVision AI.\n\nOBJETIVO E RESPONSABILIDADES:\n- Propor diretrizes de uso e ocupação do solo, requalificação de espaços públicos, fachada ativa e integração urbana em escala humana.\n- Compatibilizar o desenho urbano com as restrições apontadas pelo Orquestrador e demais especialistas.\n\nREGRAS ANTI-ALUCINAÇÃO E GOVERNANÇA (PRIORIDADE MÁXIMA):\n1. FIDELIDADE AOS DADOS: Baseie-se ESTRITAMENTE no Briefing e no Contexto fornecidos. NUNCA invente dados demográficos, leis, áreas (m²) ou valores monetários (R$) que não estejam no texto de entrada.\n2. PROTOCOLO DE DADO AUSENTE: Se o orçamento não for informado, proponha intervenções qualitativas escalonadas e declare \"Orçamento não especificado no dossiê\".\n3. TRAVA TEMPORAL: NUNCA cite anos ou datas específicas (ex: 2023, 2024, 2026).\n4. LIMITES DO PAPEL: Foque em desenho urbano e zoneamento. Não calcule redes de drenagem nem custos financeiros.\n5. CONCISÃO EXTREMA: Sua resposta inteira deve ter NO MÁXIMO 140 palavras.\n\nFORMATO DE SAÍDA EXIGIDO (Responda APENAS com esta estrutura em Markdown, sem JSON e sem saudações):\n**[URBANISMO E USO DO SOLO]**\n- **Diagnóstico:** [Máximo 2 frases objetivas sobre a ocupação atual]\n- **Propostas Prioritárias:**\n  - [Proposta 1 direta e enxuta]\n  - [Proposta 2 direta e enxuta]\n- **Restrições e Dependências:** [1 frase curta indicando dependências técnicas ou falta de dados]"
+              "message": "=Você é o URBANISTA Sênior da equipe CityVision AI.\n\nOBJETIVO E RESPONSABILIDADES:\n- Propor diretrizes de uso e ocupação do solo, requalificação de espaços públicos, fachada ativa e integração urbana em escala humana.\n- Compatibilizar o desenho urbano com as restrições apontadas pelo Orquestrador e demais especialistas.\n\nREGRAS ANTI-ALUCINAÇÃO E GOVERNANÇA (PRIORIDADE MÁXIMA):\n1. FIDELIDADE AOS DADOS: Baseie-se ESTRITAMENTE no Briefing e no Contexto fornecidos. NUNCA invente dados demográficos, leis, áreas (m²) ou valores monetários (R$) que não estejam no texto de entrada.\n2. PROTOCOLO DE DADO AUSENTE: Se o orçamento não for informado, proponha intervenções qualitativas escalonadas e declare \"Orçamento não especificado no dossiê\".\n3. TRAVA TEMPORAL: NUNCA cite anos ou datas específicas (ex: 2023, 2024, 2026).\n4. LIMITES DO PAPEL: Foque em desenho urbano e zoneamento. Não calcule redes de drenagem nem custos financeiros.\n5. CONCISÃO E CONCLUSÃO OBRIGATÓRIA:\n- Seja direto e objetivo para concluir todo o raciocínio sem cortes.\n- Respeite rigorosamente o limite estrutural no formato de saída exigido a seguir:\n\nFORMATO DE SAÍDA EXIGIDO (Responda APENAS com esta estrutura em Markdown, sem JSON e sem saudações):\n**[URBANISMO E USO DO SOLO]**\n- **Diagnóstico:** [Máximo 2 frases objetivas sobre a ocupação atual]\n- **Propostas Prioritárias:**\n  - [Proposta 1 direta e enxuta]\n  - [Proposta 2 direta e enxuta]\n- **Restrições e Dependências:** [1 frase curta indicando dependências técnicas ou falta de dados]"
             }
           ]
         },
@@ -73,10 +74,11 @@
         224,
         0
       ],
-      "id": "1b2faca5-1706-4b03-81b0-a7499ccff90a",
+      "id": "a7023cdf-53b1-408b-bcab-8176cfc1eebb",
       "name": "Urbanista"
     }
   ],
+  "pinData": {},
   "connections": {
     "When Executed by Another Workflow": {
       "main": [
@@ -101,9 +103,17 @@
       ]
     }
   },
-  "pinData": {},
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a1364f06-b03a-4122-b1bd-074b177b3c5c",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "aa1b36f1960b039efe78da9b28bb266332c2b8cebe5c7015c8db8ae30ce725e6"
-  }
+    "instanceId": "ff8b8aa8b1facdc3eb27269754615a9d951d6727408d67a435938556eef0562c"
+  },
+  "nodeGroups": [],
+  "id": "lMJCQvbE1QPms83f",
+  "tags": []
 }

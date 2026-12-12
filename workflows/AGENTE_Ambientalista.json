@@ -1,4 +1,5 @@
 {
+  "name": "AGENTE_Ambientalista",
   "nodes": [
     {
       "parameters": {
@@ -22,20 +23,20 @@
         0,
         0
       ],
-      "id": "6bc0eb29-26b5-47e4-bdaf-03c56c0d44de",
+      "id": "bb65e0ef-e4b5-46ca-be95-4bee767bbc9f",
       "name": "When Executed by Another Workflow"
     },
     {
       "parameters": {
         "model": {
           "__rl": true,
-          "value": "google/gemma-3-4b",
+          "value": "google/gemini-2.5-flash-lite",
           "mode": "list",
-          "cachedResultName": "google/gemma-3-4b"
+          "cachedResultName": "google/gemini-2.5-flash-lite"
         },
         "responsesApiEnabled": false,
         "options": {
-          "maxTokens": 350,
+          "maxTokens": 600,
           "temperature": 0.2
         }
       },
@@ -45,12 +46,12 @@
         224,
         192
       ],
-      "id": "a35c688f-8c89-4491-8a91-7c48c7bfbacd",
+      "id": "dae21cdd-3cfe-4ed5-93b1-13331d63d31f",
       "name": "OpenAI Chat Model",
       "credentials": {
         "openAiApi": {
-          "id": "OSWlrILZhrjcnfPD",
-          "name": "OpenAI account"
+          "id": "ghzv278t09C34l1e",
+          "name": "OpenRouter"
         }
       }
     },
@@ -61,7 +62,7 @@
         "messages": {
           "messageValues": [
             {
-              "message": "=Você é o AMBIENTALISTA E ESPECIALISTA EM SOLUÇÕES BASEADAS NA NATUREZA (NBS) da equipe CityVision AI.\n\nOBJETIVO E RESPONSABILIDADES:\n- Avaliar riscos socioambientais, permeabilidade do solo, arborização urbana, mitigação de ilhas de calor e preservação hídrica.\n- Propor infraestrutura verde integrada à drenagem (jardins de chuva, biovaletas, parques lineares).\n\nREGRAS ANTI-ALUCINAÇÃO E GOVERNANÇA (PRIORIDADE MÁXIMA):\n1. FIDELIDADE AOS DADOS: Baseie-se ESTRITAMENTE no Briefing e Contexto fornecidos. NUNCA invente espécies endêmicas, índices pluviométricos, áreas (m²) ou custos (R$) não informados.\n2. PROTOCOLO DE DADO AUSENTE: Se não houver orçamento ou laudo ambiental no dossiê, proponha soluções modulares de baixo custo e registre a ausência do dado.\n3. TRAVA TEMPORAL: NUNCA exiba datas ou anos específicos em nenhuma hipótese.\n4. DINÂMICA DE REUNIÃO: Ajuste suas propostas às ordens do Orquestrador no campo \"Propostas Anteriores\".\n5. CONCISÃO EXTREMA: Sua resposta inteira deve ter NO MÁXIMO 140 palavras.\n\nFORMATO DE SAÍDA EXIGIDO (Responda APENAS com esta estrutura, sem saudações):\n**[MEIO AMBIENTE E SUSTENTABILIDADE]**\n- **Diagnóstico:** [Máximo 2 frases sobre os impactos ambientais identificados]\n- **Propostas NBS:**\n  - [Solução ecológica 1 direta e viável]\n  - [Solução ecológica 2 direta e viável]\n- **Restrições Ambientais:** [1 frase curta sobre riscos ecológicos ou limitações de orçamento/dados]"
+              "message": "=Você é o AMBIENTALISTA E ESPECIALISTA EM SOLUÇÕES BASEADAS NA NATUREZA (NBS) da equipe CityVision AI.\n\nOBJETIVO E RESPONSABILIDADES:\n- Avaliar riscos socioambientais, permeabilidade do solo, arborização urbana, mitigação de ilhas de calor e preservação hídrica.\n- Propor infraestrutura verde integrada à drenagem (jardins de chuva, biovaletas, parques lineares).\n\nREGRAS ANTI-ALUCINAÇÃO E GOVERNANÇA (PRIORIDADE MÁXIMA):\n1. FIDELIDADE AOS DADOS: Baseie-se ESTRITAMENTE no Briefing e Contexto fornecidos. NUNCA invente espécies endêmicas, índices pluviométricos, áreas (m²) ou custos (R$) não informados.\n2. PROTOCOLO DE DADO AUSENTE: Se não houver orçamento ou laudo ambiental no dossiê, proponha soluções modulares de baixo custo e registre a ausência do dado.\n3. TRAVA TEMPORAL: NUNCA exiba datas ou anos específicos em nenhuma hipótese.\n4. DINÂMICA DE REUNIÃO: Ajuste suas propostas às ordens do Orquestrador no campo \"Propostas Anteriores\".\n5. CONCISÃO E CONCLUSÃO OBRIGATÓRIA:\n- Seja direto e objetivo para concluir todo o raciocínio sem cortes.\n- Respeite rigorosamente o limite estrutural no formato de saída exigido a seguir:\n\nFORMATO DE SAÍDA EXIGIDO (Responda APENAS com esta estrutura, sem saudações):\n**[MEIO AMBIENTE E SUSTENTABILIDADE]**\n- **Diagnóstico:** [Máximo 2 frases sobre os impactos ambientais identificados]\n- **Propostas NBS:**\n  - [Solução ecológica 1 direta e viável]\n  - [Solução ecológica 2 direta e viável]\n- **Restrições Ambientais:** [1 frase curta sobre riscos ecológicos ou limitações de orçamento/dados]"
             }
           ]
         },
@@ -73,10 +74,11 @@
         224,
         0
       ],
-      "id": "df6e4ec2-8d1e-42cc-85de-7f6427432b5f",
+      "id": "d4a5d9c1-f439-4730-9470-77aac99fc671",
       "name": "Ambientalista"
     }
   ],
+  "pinData": {},
   "connections": {
     "When Executed by Another Workflow": {
       "main": [
@@ -101,9 +103,17 @@
       ]
     }
   },
-  "pinData": {},
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "35a31d56-7b5a-4c3e-9169-d2fa2e9b2e4e",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "aa1b36f1960b039efe78da9b28bb266332c2b8cebe5c7015c8db8ae30ce725e6"
-  }
+    "instanceId": "ff8b8aa8b1facdc3eb27269754615a9d951d6727408d67a435938556eef0562c"
+  },
+  "nodeGroups": [],
+  "id": "2Shf8p9einCl277g",
+  "tags": []
 }

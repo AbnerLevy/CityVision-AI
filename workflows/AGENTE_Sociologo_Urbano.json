@@ -1,4 +1,5 @@
 {
+  "name": "AGENTE_Sociólogo Urbano",
   "nodes": [
     {
       "parameters": {
@@ -22,20 +23,20 @@
         0,
         0
       ],
-      "id": "8c464585-559c-4cb3-85b5-586962a1049a",
+      "id": "2a1f4a25-b872-431e-9817-96a70e811c88",
       "name": "When Executed by Another Workflow"
     },
     {
       "parameters": {
         "model": {
           "__rl": true,
-          "value": "google/gemma-3-4b",
+          "value": "google/gemini-2.5-flash-lite",
           "mode": "list",
-          "cachedResultName": "google/gemma-3-4b"
+          "cachedResultName": "google/gemini-2.5-flash-lite"
         },
         "responsesApiEnabled": false,
         "options": {
-          "maxTokens": 350,
+          "maxTokens": 600,
           "temperature": 0.2
         }
       },
@@ -45,12 +46,12 @@
         224,
         192
       ],
-      "id": "e21b0cae-25fa-4028-922e-cc8905dfb111",
+      "id": "875f1a3a-9c38-4088-bc62-473bfef608a2",
       "name": "OpenAI Chat Model",
       "credentials": {
         "openAiApi": {
-          "id": "OSWlrILZhrjcnfPD",
-          "name": "OpenAI account"
+          "id": "ghzv278t09C34l1e",
+          "name": "OpenRouter"
         }
       }
     },
@@ -73,10 +74,11 @@
         224,
         0
       ],
-      "id": "c17cee7a-edad-4c23-8147-2ea9d48e2845",
+      "id": "3aac731a-c025-4233-9043-0b19a6f4ee69",
       "name": "Sociólogo Urbano"
     }
   ],
+  "pinData": {},
   "connections": {
     "When Executed by Another Workflow": {
       "main": [
@@ -101,9 +103,17 @@
       ]
     }
   },
-  "pinData": {},
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8f009113-efc5-470f-b0aa-75d34003936b",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "aa1b36f1960b039efe78da9b28bb266332c2b8cebe5c7015c8db8ae30ce725e6"
-  }
+    "instanceId": "ff8b8aa8b1facdc3eb27269754615a9d951d6727408d67a435938556eef0562c"
+  },
+  "nodeGroups": [],
+  "id": "6cx36iQnGVCjwfSI",
+  "tags": []
 }

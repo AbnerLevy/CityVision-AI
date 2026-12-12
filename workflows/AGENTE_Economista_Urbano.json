@@ -1,4 +1,5 @@
 {
+  "name": "AGENTE_Economista Urbano",
   "nodes": [
     {
       "parameters": {
@@ -22,20 +23,20 @@
         0,
         0
       ],
-      "id": "0419389a-a3e3-455d-8848-2f0a9ff090e7",
+      "id": "70eb4990-ccc2-4e6f-aa36-f1d32af14a68",
       "name": "When Executed by Another Workflow"
     },
     {
       "parameters": {
         "model": {
           "__rl": true,
-          "value": "google/gemma-3-4b",
+          "value": "google/gemini-2.5-flash-lite",
           "mode": "list",
-          "cachedResultName": "google/gemma-3-4b"
+          "cachedResultName": "google/gemini-2.5-flash-lite"
         },
         "responsesApiEnabled": false,
         "options": {
-          "maxTokens": 350,
+          "maxTokens": 600,
           "temperature": 0.2
         }
       },
@@ -45,12 +46,12 @@
         224,
         192
       ],
-      "id": "c3d63bc2-be65-47ac-a85e-7e5df0969e1d",
+      "id": "c4eba827-ba11-4e98-86c9-ee01824a6d34",
       "name": "OpenAI Chat Model",
       "credentials": {
         "openAiApi": {
-          "id": "OSWlrILZhrjcnfPD",
-          "name": "OpenAI account"
+          "id": "ghzv278t09C34l1e",
+          "name": "OpenRouter"
         }
       }
     },
@@ -73,10 +74,11 @@
         224,
         0
       ],
-      "id": "0e7a4c05-c03c-4e24-80bc-c6118e02c977",
+      "id": "424ccff7-461c-4afd-b973-85ba56157099",
       "name": "Economista Urbano"
     }
   ],
+  "pinData": {},
   "connections": {
     "When Executed by Another Workflow": {
       "main": [
@@ -101,9 +103,17 @@
       ]
     }
   },
-  "pinData": {},
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9fa28a72-37f8-4d45-ae3b-dee21a1b9f74",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "aa1b36f1960b039efe78da9b28bb266332c2b8cebe5c7015c8db8ae30ce725e6"
-  }
+    "instanceId": "ff8b8aa8b1facdc3eb27269754615a9d951d6727408d67a435938556eef0562c"
+  },
+  "nodeGroups": [],
+  "id": "SzT5bqHZtusGa26u",
+  "tags": []
 }
