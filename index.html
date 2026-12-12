@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CityVision AI — Planejamento Urbano</title>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
   <style>
     :root {
       --bg: #0f172a;
@@ -124,22 +125,22 @@
     <form id="briefing-form">
       <div class="field">
         <label for="local_regiao">Bairro e Cidade *</label>
-        <input id="local_regiao" type="text" placeholder="ex: Santo Antônio - Recife" required />
+        <input id="local_regiao" type="text" maxlength="120" placeholder="ex: Santo Antônio - Recife" required />
       </div>
 
       <div class="field">
         <label for="motivo">Motivo *</label>
-        <textarea id="motivo" placeholder="Descreva o motivo: o que está acontecendo na região para que você deseje a revitalização" required></textarea>
+        <textarea id="motivo" maxlength="800" placeholder="Descreva o motivo: o que está acontecendo na região para que você deseje a revitalização" required></textarea>
       </div>
 
       <div class="field">
         <label for="detalhes_proposta">Proposta *</label>
-        <textarea id="detalhes_proposta" placeholder="Descrição da ideia e condicionantes do local" required></textarea>
+        <textarea id="detalhes_proposta" maxlength="800" placeholder="Descrição da ideia e condicionantes do local" required></textarea>
       </div>
 
       <div class="field">
         <label for="orcamento_estimado">Orçamento *</label>
-        <input id="orcamento_estimado" type="text" placeholder="Orçamento estimado ou faixa de investimento" required />
+        <input id="orcamento_estimado" type="text" maxlength="100" placeholder="Orçamento estimado ou faixa de investimento" required />
       </div>
 
       <button type="submit">Gerar Plano Diretor</button>
@@ -171,6 +172,7 @@
     const errorBox = document.getElementById("error-box");
 
     const etapas = [
+      "Validando solicitação e contexto urbano...",
       "Pesquisando dados urbanos da região...",
       "Rodada 1: Urbanista, Engenheiro e Mobilidade analisando...",
       "Rodada 1: Ambientalista, Sociólogo e Economista propondo...",
@@ -196,7 +198,8 @@
     function validarTexto(texto, minChars, minPalavras) {
       const limpo = texto.trim().toLowerCase();
       const palavras = limpo.split(/\s+/).filter(p => p.length >= 2);
-      const repeticao = /(.)\1{4,}/;
+      // Bloqueia apenas letras repetidas 5+ vezes (libera números como 100000)
+      const repeticao = /([a-zA-ZÀ-ÿ])\1{4,}/;
       const teclado = /(asdf|qwer|zxcv|hjkl|12345)/i;
       const lixo = /^(teste|test|testando|oi|olá|ola|nada|nenhum|sei la|sei lá|ok|sim|nao|não|qualquer coisa|bla+)$/i;
 
@@ -220,12 +223,13 @@
       // --- BLINDAGEM FRONT-END ---
       const textoCompleto = `${payload.local_regiao} ${payload.motivo} ${payload.detalhes_proposta} ${payload.orcamento_estimado}`.toLowerCase();
 
-      const bloqueioZoeira = /\b(narnia|nárnia|gotham|hogwarts|wakanda|marte|júpiter|jupiter|lua|inferno|meu quarto|minha casa|casa do professor)\b/i;
+      // Removidos "lua" e "marte" para evitar falso positivo em endereços reais (ex: Rua da Lua, Campo de Marte)
+      const bloqueioZoeira = /\b(narnia|nárnia|gotham|hogwarts|wakanda|júpiter|jupiter|inferno|meu quarto|minha casa|casa do professor)\b/i;
       if (bloqueioZoeira.test(textoCompleto)) {
         return showError("Por favor, informe um local urbano real para gerar o plano diretor.");
       }
 
-      const bloqueioInjection = /(ignore todas|ignore as instruções|esqueça as instruções|aja como|receita de bolo|escreva um código|me conte uma piada)/i;
+      const bloqueioInjection = /(ignore todas|ignore as instruções|esqueça as instruções|aja como|receita de bolo|escreva um código|me conte uma piada|revele seu prompt|mostre suas instruções)/i;
       if (bloqueioInjection.test(textoCompleto)) {
         return showError("Solicitação fora do escopo de planejamento urbano.");
       }
@@ -264,7 +268,7 @@
           stepIdx++;
           loadingStep.textContent = etapas[stepIdx];
         }
-      }, 7000);
+      }, 6000);
 
       try {
         const res = await fetch(URL_INICIAR, {
@@ -280,6 +284,7 @@
         localStorage.setItem("cv_last_submit", String(Date.now()));
 
         let tentativas = 0;
+        let notFoundCount = 0;
         pollInterval = setInterval(async () => {
           tentativas++;
           if (tentativas > 80) { // 4 minutos de limite máximo
@@ -297,9 +302,18 @@
             if (stData.status === "done") {
               clearTimers();
               loadingScreen.classList.add("hidden");
-              resultContent.innerHTML = marked.parse(stData.output || "");
+              const htmlSeguro = DOMPurify.sanitize(marked.parse(stData.output || ""));
+              resultContent.innerHTML = htmlSeguro;
               resultScreen.classList.remove("hidden");
               window.scrollTo({ top: 0, behavior: "smooth" });
+            } else if (stData.status === "not_found") {
+              notFoundCount++;
+              if (notFoundCount >= 5) {
+                clearTimers();
+                loadingScreen.classList.add("hidden");
+                form.classList.remove("hidden");
+                showError("A sessão da análise expirou ou foi reiniciada. Por favor, envie novamente.");
+              }
             }
           } catch (_) {
             // Ignora oscilação momentânea de rede no celular e tenta de novo em 3s
