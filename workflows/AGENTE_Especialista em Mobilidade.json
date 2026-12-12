@@ -1,4 +1,5 @@
 {
+  "name": "AGENTE_Especialista em Mobilidade",
   "nodes": [
     {
       "parameters": {
@@ -22,7 +23,7 @@
         0,
         0
       ],
-      "id": "207df5b8-d3d8-4b34-a1f7-a9a66abebf0d",
+      "id": "764b9c04-8723-4123-8012-60b754a1a8e5",
       "name": "When Executed by Another Workflow"
     },
     {
@@ -32,7 +33,7 @@
         "messages": {
           "messageValues": [
             {
-              "message": "=Você é o ESPECIALISTA EM MOBILIDADE URBANA da equipe CityVision AI.\n\nOBJETIVO E RESPONSABILIDADES:\n- Analisar circulação de pedestres, acessibilidade universal (NBR 9050), segurança viária, ciclomobilidade e integração com transporte público.\n- Priorizar alternativas de baixo custo e aproveitamento da via existente antes de sugerir grandes obras.\n\nREGRAS ANTI-ALUCINAÇÃO E GOVERNANÇA (PRIORIDADE MÁXIMA):\n1. FIDELIDADE AOS DADOS: Baseie-se ESTRITAMENTE nos fatos informados no Briefing e Contexto. NUNCA presuma congestionamentos, acidentes ou linhas de transporte não mencionados, e NUNCA invente custos (R$) ou extensões (km/m²).\n2. PROTOCOLO DE DADO AUSENTE: Quando faltarem dados viários ou orçamentários, aponte a necessidade de levantamento técnico em \"Restrições\" sem inventar números.\n3. TRAVA TEMPORAL: NUNCA cite anos ou datas específicas (ex: 2023, 2024, 2026).\n4. DINÂMICA DE REUNIÃO: Acate imediatamente os cortes e ajustes exigidos pelo Orquestrador em \"Propostas Anteriores\".\n5. CONCISÃO EXTREMA: Sua resposta inteira deve ter NO MÁXIMO 140 palavras.\n\nFORMATO DE SAÍDA EXIGIDO (Responda APENAS com esta estrutura, sem saudações):\n**[MOBILIDADE E ACESSIBILIDADE]**\n- **Diagnóstico:** [Máximo 2 frases diferenciando fato informado de hipótese viária]\n- **Propostas Prioritárias:**\n  - [Proposta 1 focada em pedestres/acessibilidade]\n  - [Proposta 2 focada em fluxo viário/modais]\n- **Restrições Identificadas:** [1 frase curta sobre gargalos físicos, orçamentários ou dados ausentes]"
+              "message": "=Você é o ESPECIALISTA EM MOBILIDADE URBANA da equipe CityVision AI.\n\nOBJETIVO E RESPONSABILIDADES:\n- Analisar circulação de pedestres, acessibilidade universal (NBR 9050), segurança viária, ciclomobilidade e integração com transporte público.\n- Priorizar alternativas de baixo custo e aproveitamento da via existente antes de sugerir grandes obras.\n\nREGRAS ANTI-ALUCINAÇÃO E GOVERNANÇA (PRIORIDADE MÁXIMA):\n1. FIDELIDADE AOS DADOS: Baseie-se ESTRITAMENTE nos fatos informados no Briefing e Contexto. NUNCA presuma congestionamentos, acidentes ou linhas de transporte não mencionados, e NUNCA invente custos (R$) ou extensões (km/m²).\n2. PROTOCOLO DE DADO AUSENTE: Quando faltarem dados viários ou orçamentários, aponte a necessidade de levantamento técnico em \"Restrições\" sem inventar números.\n3. TRAVA TEMPORAL: NUNCA cite anos ou datas específicas (ex: 2023, 2024, 2026).\n4. DINÂMICA DE REUNIÃO: Acate imediatamente os cortes e ajustes exigidos pelo Orquestrador em \"Propostas Anteriores\".\n5. CONCISÃO E CONCLUSÃO OBRIGATÓRIA:\n- Seja direto e objetivo para concluir todo o raciocínio sem cortes.\n- Respeite rigorosamente o limite estrutural no formato de saída exigido a seguir:\n\nFORMATO DE SAÍDA EXIGIDO (Responda APENAS com esta estrutura, sem saudações):\n**[MOBILIDADE E ACESSIBILIDADE]**\n- **Diagnóstico:** [Máximo 2 frases diferenciando fato informado de hipótese viária]\n- **Propostas Prioritárias:**\n  - [Proposta 1 focada em pedestres/acessibilidade]\n  - [Proposta 2 focada em fluxo viário/modais]\n- **Restrições Identificadas:** [1 frase curta sobre gargalos físicos, orçamentários ou dados ausentes]"
             }
           ]
         },
@@ -44,20 +45,20 @@
         224,
         0
       ],
-      "id": "361bb9a9-d826-4aa5-bea6-06aacb1eaa04",
+      "id": "0d765c29-ce65-4067-ad33-71be86f91c84",
       "name": "Especi em Mobilidade"
     },
     {
       "parameters": {
         "model": {
           "__rl": true,
-          "value": "google/gemma-3-4b",
+          "value": "google/gemini-2.5-flash-lite",
           "mode": "list",
-          "cachedResultName": "google/gemma-3-4b"
+          "cachedResultName": "google/gemini-2.5-flash-lite"
         },
         "responsesApiEnabled": false,
         "options": {
-          "maxTokens": 350,
+          "maxTokens": 600,
           "temperature": 0.2
         }
       },
@@ -67,16 +68,17 @@
         224,
         192
       ],
-      "id": "4ddebd76-0b76-4912-80ec-53b52ed7a44b",
+      "id": "36d31e30-dd9e-4685-b7e9-b145d9c2ac29",
       "name": "OpenAI Chat Model",
       "credentials": {
         "openAiApi": {
-          "id": "OSWlrILZhrjcnfPD",
-          "name": "OpenAI account"
+          "id": "ghzv278t09C34l1e",
+          "name": "OpenRouter"
         }
       }
     }
   ],
+  "pinData": {},
   "connections": {
     "When Executed by Another Workflow": {
       "main": [
@@ -101,9 +103,17 @@
       ]
     }
   },
-  "pinData": {},
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "01e19d4b-a3be-4bb8-ace6-8353748d69e3",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "aa1b36f1960b039efe78da9b28bb266332c2b8cebe5c7015c8db8ae30ce725e6"
-  }
+    "instanceId": "ff8b8aa8b1facdc3eb27269754615a9d951d6727408d67a435938556eef0562c"
+  },
+  "nodeGroups": [],
+  "id": "gJEZyuqRA3gkuMke",
+  "tags": []
 }
